@@ -3,11 +3,15 @@
 const $=id=>document.getElementById(id);
 const looks=[['Fair',[['v02','Blonde bob'],['v05','Auburn & glasses'],['v06','Ginger waves'],['v07','Brown side part'],['v08','Blonde bunches']]],['Medium',[['v01','Chestnut curls'],['v04','Dark waves'],['v09','Black bob'],['v10','Single braid'],['v11','Short dark curls']]],['Deep',[['v03','Coily puffs'],['v12','Short coils'],['v13','Box braids'],['v14','Two-strand twists'],['v15','Rounded Afro']]]];
 const names=Object.fromEntries(looks.flatMap(g=>g[1]));
-const mapData=window.GBA_MAP||{places:[]};
+const ext=window.GBA_R12||{}, causeway=ext.causeway, causewayDraft=causeway.status==='composition draft';
+const fallbackPlace={number:12,id:'causeway',name:'Giant’s Causeway',map_name:'Giant’s Causeway',kind:'landmark',fact:'About 40,000 basalt columns were formed by volcanic activity around 60 million years ago.',hunt:'Look for the storyteller, giant boot and the food-and-music market.',status:'composition_draft'};
+const mapData=ext.map?.data||{...(window.GBA_MAP||{}),places:[...(window.GBA_MAP?.places||[]).filter(p=>p.id!=='palace'),fallbackPlace,...(window.GBA_MAP?.places||[]).filter(p=>p.id==='palace').map(p=>({...p,number:13}))]};
+const mapLabel=ext.map?'Illustrated journey map showing all thirteen adventures':'Illustrated map of the first twelve adventures; Giant’s Causeway is listed separately until the map update.';
+const placeScene=id=>({conwy:'castle',highland:'highlands','giants-causeway':'causeway',giantscauseway:'causeway'}[id]||id);
 const pages=[
 {id:'cover',short:'Cover',title:'Front cover',kind:'cover',status:'Cover artwork review'},
 {id:'dedication',short:'Dedication',title:'Your dedication',kind:'dedication',status:'Text preview'},
-{id:'map',short:'Map',title:'Our journey around Britain',kind:'map',status:'Illustrated map review'},
+{id:'map',short:'Map',title:'Our journey across the UK',kind:'map',status:'Illustrated map review'},
 {id:'fete',short:'Village fête',title:'The Great Village Fête',challenge:'Follow the excitement at the village fête.',clue:'Look for a lively village race.',fact:'The village fête is an imagined celebration of British community traditions.',site:'Village fête',kind:'spread'},
 {id:'brighton',short:'Brighton',title:'Chaos at Brighton Pier',challenge:'What has gone wrong at the seaside?',clue:'Look around the beach where children are playing.',fact:'Brighton Palace Pier opened in May 1899.',site:'Brighton Palace Pier',source:'https://www.brightonpier.co.uk/info-support/history/',kind:'spread'},
 {id:'castle',short:'Conwy Castle',title:'A Knight to Remember',challenge:'There’s a medieval festival in full swing.',clue:'Look for the hobbyhorse race.',fact:'Conwy Castle (Castell Conwy) has eight tall towers and was built more than 700 years ago.',site:'Conwy Castle',source:'https://cadw.gov.wales/visit/places-to-visit/castell-conwy',kind:'spread'},
@@ -19,19 +23,24 @@ const pages=[
 {id:'football',short:'Football',title:'The Beautiful Game',challenge:'Find our explorer among the football fans.',clue:'Look for the little football target game.',site:'Wembley-inspired football',kind:'spread'},
 {id:'lakedistrict',short:'Lake District',title:'Lake District Adventure',challenge:'What has the wind blown away?',clue:'Look for the wind-blown blue hat.',site:'Lake District',kind:'spread'},
 {id:'christmas',short:'Christmas',title:'Christmas Capers',challenge:'Who is making their way across the ice?',clue:'Look at the skaters.',site:'York Christmas market',kind:'spread'},
+{id:'causeway',short:'Giant’s Causeway',title:'Giant’s Causeway Adventure',challenge:'Explore the coast and the lively market.',clue:'Look for the explorer racing toward the folk musicians.',site:'Giant’s Causeway',source:'https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway',kind:'spread'},
 {id:'palace',short:'Palace',title:'Royal Garden Party',challenge:'Can you spot our little explorer at the celebration?',clue:'Look near the garden party relay.',site:'Buckingham Palace',kind:'spread'},
 {id:'back',short:'Back cover',title:'Back cover',kind:'back',status:'Cover artwork review'}
 ];
-const mapAsset='r75-journey-map.webp',manifest=window.GBA_SCENES||{},total=pages.length;
+const mapAsset=ext.map?.asset||'r75-journey-map.webp',manifest={...window.GBA_SCENES,causeway},total=pages.length;
 const spreadPages=pages.filter(p=>p.kind==='spread');
+const legacyThumbOrder=['fete','brighton','castle','dover','stonehenge','highlands','london','railway','football','lakedistrict','christmas','palace'];
 for (const place of mapData.places) {
- const p=spreadPages.find(p=>p.id===(place.id==='conwy'?'castle':place.id==='highland'?'highlands':place.id));
+ const p=spreadPages.find(p=>p.id===placeScene(place.id));
  if(p){p.fact=place.fact;p.site=place.kind==='landmark'?place.name:(place.map_name||place.name);p.hunt=place.hunt;p.mapPlace=place;}
 }
 const nativeCount=spreadPages.filter(p=>manifest[p.id]?.status==='artwork review').length;
 $('native-count').textContent=String(nativeCount);
 $('scene-count').textContent=String(spreadPages.length);
-$('variant-count').textContent=String(spreadPages.length*15);
+$('variant-count').textContent=String(nativeCount*15);
+$('map-overview').src=mapAsset; $('map-overview').alt=mapLabel;
+$('map-caption').textContent=ext.map?'Tap to enlarge. Explore thirteen illustrated stops, including Northern Ireland; imagined scenes and regional markers are labelled.':'Tap to enlarge the existing twelve-stop map. Giant’s Causeway has its own destination card and navigation below; the new thirteen-stop atlas is awaiting integration.';
+$('review-gate').textContent=causewayDraft?'The new Causeway artwork is a composition draft, without a personalised child. Approval is paused until the final independent appearance artwork and map are installed.':!ext.map?'The personalised Causeway artwork is in review. Approval is paused until the updated thirteen-stop atlas is installed.':!ext.challenges?'Approval is paused until all ten Causeway search challenges are visually verified.':'Demo only. No purchase, payment or printing.';
 
 let selected='v01',index=0,seq=0,viewed=new Set(),approval=null,hintOpen=false,pageLoading=false,zoom=1,viewerPage=null,failed=false;
 const cache=new Map();
@@ -40,7 +49,7 @@ const currentPage=()=>pages[index];
 const validName=()=>{const s=$('name').value.trim().normalize('NFC');return !!s&&[...s].length<=40&&[...s].every(c=>c.charCodeAt(0)>=32&&c.charCodeAt(0)!==127)};
 let dedicationMode='blank';
 const dedication=()=>$('dedication').value.trim();
-const suggestion=()=> 'For '+safeName()+', our little explorer. A brilliantly bonkers journey around Britain.';
+const suggestion=()=> 'For '+safeName()+', our little explorer. A brilliantly bonkers journey across the UK.';
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 const img=(src,cls,alt='')=>{let n=el('img',cls);n.alt=alt;n.src=src;n.draggable=false;return n};
 function load(src){
@@ -49,7 +58,7 @@ function load(src){
  cache.set(src,p);return p;
 }
 function needed(page,variant){
- if(page.kind==='spread'){const d=manifest[page.id];if(!d)throw Error('Missing '+page.id);return[d.background,d.atlas]}
+ if(page.kind==='spread'){const d=manifest[page.id];if(!d)throw Error('Missing '+page.id);return d.atlas?[d.background,d.atlas]:[d.background]}
  if(page.kind==='cover')return['r74-front-art.webp',variant+'.webp','r73-cover-logo.webp','r73-cover-shadow.webp'];
  if(page.kind==='back')return['r74-back-art.webp','r73-cover-logo.webp'];
  if(page.kind==='map')return[mapAsset];return[];
@@ -82,16 +91,16 @@ function coverBoard(variant){
  svg.setAttribute('aria-label','Where’s '+name+'?');return svg;
 }
 function backBoard(){
- const svg=svgNode('svg',{viewBox:'0 0 '+cm.width+' '+cm.height,role:'presentation',class:'r73-svg r74-back-svg','aria-label':'Illustrated back cover, twelve adventures'});
+ const svg=svgNode('svg',{viewBox:'0 0 '+cm.width+' '+cm.height,role:'presentation',class:'r73-svg r74-back-svg','aria-label':'Illustrated back cover, thirteen adventures'});
  function picture(src,x,y,width,height,cls){svg.append(svgNode('image',{href:src,x,y,width,height,class:cls||'',preserveAspectRatio:'none'}))}
  function line(text,size,baseline,cls,color='#23463f',family='R73 Title',weight=700){svg.append(svgNode('text',{x:cm.centre,y:306-baseline,'text-anchor':'middle','font-size':size*pt,'font-family':family,'font-weight':weight,fill:color,class:cls},text))}
  picture('r74-back-art.webp',0,0,cm.width,cm.height,'r74-back-art');
  const logoH=cm.logoHeight*25/28;picture('r73-cover-logo.webp',cm.centre-12.5,306-269-logoH,25,logoH,'r73-logo');
  line('The greatest adventure',42,246,'r74-back-title');
  line('is finding yourself.',43,230,'r74-back-title','#a84b39');
- const copy=['Explore Britain’s castles, cliffs, seaside towns and','busy stations. Find yourself, meet Ruby and Sidney,','and discover surprises in every picture.'];
+ const copy=['Explore the UK’s castles, cliffs, seaside towns and','busy stations. Find yourself, meet Ruby and Sidney,','and discover surprises in every picture.'];
  copy.forEach((t,i)=>line(t,23,210-i*11.5,'r74-back-copy','#23463f','R74 Body',400));
- line('Twelve adventures. One very special explorer.',22,173.5,'r74-back-tag');
+ line('Thirteen adventures. One very special explorer.',22,173.5,'r74-back-tag');
  return svg;
 }
 function render(page,variant,dest){
@@ -99,16 +108,16 @@ function render(page,variant,dest){
  if(page.kind==='spread'){
   const d=manifest[page.id];if(!d)throw Error('Missing scene '+page.id);
   node.style.aspectRatio=d.frame[0]+'/'+d.frame[1];node.append(img(d.background,'bg'));
-  const a=el('div','sprite-layer'),[x,y,w,h]=d.layerPct;
+  if(d.atlas){const a=el('div','sprite-layer'),[x,y,w,h]=d.layerPct;
   Object.assign(a.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',backgroundImage:'url("'+d.atlas+'")'});
-  const j=Number(variant.slice(1))-1;a.style.backgroundPosition=(j%5)*25+'% '+Math.floor(j/5)*50+'%';node.append(a);
+  const j=Number(variant.slice(1))-1;a.style.backgroundPosition=(j%5)*25+'% '+Math.floor(j/5)*50+'%';node.append(a);}
  }else if(page.kind==='cover'){
   node.classList.add('r73-board');node.append(coverBoard(variant));
  }else if(page.kind==='back'){
   node.classList.add('r73-board');node.append(backBoard());
  }else if(page.kind==='dedication'){
   const msg=dedication();node.append(el('h3',msg.length>90?'dedication-long':null,msg||'An adventure for '+safeName()),el('p',null,msg?'Can you find yourself, Ruby the robin and Sidney the snail?':'No dedication has been added. Your personal message will appear here if you choose one.'));
- }else if(page.kind==='map'){node.append(img(mapAsset,'map-image','Illustrated map of Britain with adventure locations'))}
+ }else if(page.kind==='map'){node.append(img(mapAsset,'map-image',mapLabel))}
  dest.replaceChildren(node);
 }
 function drawPageLabel(page){
@@ -118,16 +127,17 @@ function drawPageLabel(page){
  $('mobile-page').textContent=page.short;$('prev').disabled=index===0;$('next').disabled=index===total-1;
  $('preview-stage').setAttribute('aria-label',page.kind==='cover'?'Personalised cover for '+safeName():page.title);
  $('preview-stage').style.width=(['cover','map','back'].includes(page.kind))?'74%':'100%';
- $('hint').hidden=page.kind!=='spread';$('hint').textContent=hintOpen?'Hide clue':'Give me a clue';
- $('challenge').textContent=page.kind==='spread'?'Can you find '+safeName()+'? '+page.challenge:page.kind==='cover'?'Make it your own, then explore every page.':page.kind==='dedication'?'A message just for your little explorer.':page.kind==='back'?'Twelve adventures. One very special explorer.':'Follow the adventure around Britain.';
+ const draft=page.id==='causeway'&&causewayDraft;
+ $('hint').hidden=page.kind!=='spread'||draft;$('hint').textContent=hintOpen?'Hide clue':'Give me a clue';
+ $('challenge').textContent=draft?'Composition draft — the personalised explorer has not yet been drawn for this scene.':page.kind==='spread'?'Can you find '+safeName()+'? '+page.challenge:page.kind==='cover'?'Make it your own, then explore every page.':page.kind==='dedication'?'A message just for your little explorer.':page.kind==='back'?'Thirteen adventures. One very special explorer.':'Follow the adventure across the UK.';
  $('hint-text').hidden=!hintOpen||page.kind!=='spread';$('hint-text').textContent=page.clue||'';
- const discover=$('discover-more');discover.hidden=page.kind!=='spread';
- if(!discover.hidden){discover.open=false;$('discover-list').replaceChildren(...(window.GBA_CHALLENGES?.[page.id]||[]).map(q=>el('li',null,q)));}
+ const discover=$('discover-more');discover.hidden=page.kind!=='spread'||draft||(page.id==='causeway'&&!ext.challenges);
+ if(!discover.hidden){discover.open=false;$('discover-list').replaceChildren(...(page.id==='causeway'?ext.challenges:(window.GBA_CHALLENGES?.[page.id]||[])).map(q=>el('li',null,q)));}
 
 }
 function renderReviewProgress(){
  $('review-progress').max=total;$('review-progress').value=viewed.size;$('progress-label').textContent=viewed.size+' of '+total+' pages viewed';
- $('approve').disabled=failed||pageLoading||viewed.size<total||!$('approve-check').checked||!validName();
+ $('approve').disabled=causewayDraft||!ext.map||!ext.challenges||failed||pageLoading||viewed.size<total||!$('approve-check').checked||!validName();
  document.querySelectorAll('.thumb').forEach((b,j)=>{b.classList.toggle('viewed',viewed.has(pages[j].id));b.setAttribute('aria-pressed',String(j===index))});
 }
 function updateInputs(){
@@ -168,13 +178,13 @@ for(const[group,opts]of looks){
 }
 pages.forEach((p,i)=>{
  const b=el('button','thumb');b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Page '+(i+1)+': '+p.short);
- if(p.kind==='spread'){const im=el('span','thumb-image'),j=pages.slice(0,i).filter(q=>q.kind==='spread').length;im.style.backgroundPosition=(j/(spreadPages.length-1)*100)+'% 0';b.append(im)}
+ if(p.kind==='spread'){const im=el('span','thumb-image'),j=legacyThumbOrder.indexOf(p.id);if(p.id==='causeway'||manifest[p.id]?.thumb){im.style.backgroundImage='url('+(manifest[p.id].thumb||causeway.background)+')'; im.style.backgroundSize='100% 100%';}else im.style.backgroundPosition=(j/11*100)+'% 0';b.append(im)}
  else b.append(el('span','thumb-image thumb-icon',p.kind==='cover'?'★':p.kind==='dedication'?'♡':p.kind==='back'?'▣':'⌖'));
  b.append(el('span','thumb-num',String(i+1)),el('span',null,p.short));b.addEventListener('click',()=>go(i));$('page-thumbs').append(b);
 });
 for(const page of pages.filter(p=>p.kind==='spread')){
- const a=el('article','fact'),icon=el('span','fact-thumb'),j=pages.filter(p=>p.kind==='spread').indexOf(page);icon.style.backgroundPosition=(j/(spreadPages.length-1)*100)+'% 0';
- const wrap=el('div');wrap.append(el('h3',null,(j+1)+' · '+page.site),el('p',null,page.fact));
+ const a=el('article','fact'),icon=el('span','fact-thumb'),j=legacyThumbOrder.indexOf(page.id);if(page.id==='causeway'||manifest[page.id]?.thumb){icon.style.backgroundImage='url('+(manifest[page.id].thumb||causeway.background)+')';icon.style.backgroundSize='100% 100%';}else icon.style.backgroundPosition=(j/11*100)+'% 0';
+ const wrap=el('div');wrap.append(el('h3',null,(page.mapPlace?.number||spreadPages.indexOf(page)+1)+' · '+page.site),el('p',null,page.fact));
  const status=manifest[page.id]?.status==='composition draft'?'Composition draft':'Artwork review';
  wrap.append(el('span','fact-state',status));
  if(page.hunt){wrap.append(el('p','hunt-note',page.hunt));}const jump=el('button','fact-jump','Explore this scene ↗');jump.type='button';jump.addEventListener('click',()=>go(pages.indexOf(page),{scroll:true}));wrap.append(jump);
@@ -182,7 +192,7 @@ for(const page of pages.filter(p=>p.kind==='spread')){
  a.append(icon,wrap);$('facts').append(a);
 }
 for(const place of mapData.places){
- const p=spreadPages.find(q=>q.id===(place.id==='conwy'?'castle':place.id==='highland'?'highlands':place.id));if(!p)continue;
+ const p=spreadPages.find(q=>q.id===placeScene(place.id));if(!p)continue;
  const b=el('button','map-stop',place.number+' · '+p.short);b.type='button';b.setAttribute('aria-label','Map stop '+place.number+': '+place.map_name);
  b.addEventListener('click',()=>go(pages.indexOf(p),{scroll:true}));$('map-stops').append(b);
 }

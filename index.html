@@ -20,7 +20,7 @@
     <section class="intro" aria-labelledby="hero-title">
       <p class="kicker">A PERSONALISED SEARCH-AND-FIND ADVENTURE</p>
       <h1 id="hero-title">The greatest adventure<br><em>is finding yourself.</em></h1>
-      <p>A brilliantly bonkers journey around Britain, starring your little explorer.</p>
+      <p>A brilliantly bonkers journey across the UK, starring your little explorer.</p>
       <div class="feature-pills"><span>15 hand-illustrated appearances</span><span>Ages 4–9</span><span>Made for curious minds</span></div>
     </section>
     <div class="layout">
@@ -68,13 +68,13 @@
         <div class="buttons-inline"><button id="suggest" class="secondary" type="button">Use suggested dedication</button><button id="clear-dedication" class="text-button" type="button">Clear</button></div>
         <div class="field-separator"></div>
         <h2>3. Preview your adventure</h2>
-        <p class="field-note">Check both covers, dedication, map and all twelve illustrated scenes. You can zoom right into the details.</p>
-        <div class="progress-wrap"><progress id="review-progress" max="16" value="0"></progress><span id="progress-label">0 of 16 pages viewed</span></div>
+        <p class="field-note">Check both covers, dedication, map and all thirteen illustrated scenes. You can zoom right into the details.</p>
+        <div class="progress-wrap"><progress id="review-progress" max="17" value="0"></progress><span id="progress-label">0 of 17 pages viewed</span></div>
         <button id="start-review" type="button" class="primary wide">Review every page</button>
         <div id="approval-panel" class="approval">
           <label class="approval-check"><input id="approve-check" type="checkbox"><span>I’ve checked the spelling, appearance and reviewed every page.</span></label>
           <button id="approve" class="primary wide" type="button" disabled>Approve review preview</button>
-          <p class="field-note">Demo only. No purchase, payment or printing.</p>
+          <p class="field-note" id="review-gate">Demo only. No purchase, payment or printing.</p>
           <p id="approval-message" class="approval-message" aria-live="polite" hidden></p>
         </div>
       </section>
@@ -82,9 +82,9 @@
     <section id="journey" class="panel journey" aria-labelledby="journey-title">
       <p class="kicker">A LITTLE EXPLORER’S GUIDE</p>
       <h2 id="journey-title">Where are we going?</h2>
-      <p>Follow our journey around Britain. The adventures are make-believe, but many of the places are real.</p>
+      <p>Follow our journey across the UK. The adventures are make-believe, but many of the places are real.</p>
       <div class="geography-layout">
-        <figure><button id="open-map" class="map-open" type="button" aria-label="Enlarge illustrated journey map"><img src="r75-journey-map.webp" alt="Illustrated map of Great Britain with twelve adventures, eleven geographic locations and one imagined village fête inset" loading="lazy"></button><figcaption id="map-caption">Tap the map to enlarge. Great Britain comprises England, Scotland and Wales; Ireland and Northern Ireland are shown for context. Highlands marks a region; York marks railway inspiration, not the exact scene venue. The village fête is fictional. All twelve stops and their illustrated scenes are in development review; the scene cards show the latest artwork status.</figcaption><div id="map-stops" class="map-stops" aria-label="Jump to an adventure from the map"></div></figure>
+        <figure><button id="open-map" class="map-open" type="button" aria-label="Enlarge illustrated journey map"><img id="map-overview" src="r12-map.webp" alt="Illustrated journey map of the UK with thirteen adventure stops, including the Giant’s Causeway in Northern Ireland" loading="lazy"></button><figcaption id="map-caption">Tap the map to enlarge. The journey visits England, Scotland, Wales and Northern Ireland. Highlands marks a region; York marks railway inspiration, not the exact scene venue. The village fête is fictional. All thirteen stops are in artwork review; none is print-approved.</figcaption><div id="map-stops" class="map-stops" aria-label="Jump to an adventure from the map"></div></figure>
         <div id="facts" class="facts" aria-label="Adventure destinations"></div>
       </div>
     </section>
@@ -92,8 +92,8 @@
       <p class="kicker">A NOTE FOR OUR REVIEWERS</p>
       <h2>From picture to printed book</h2>
       <p>We’re building a beautiful, personal hardback that families can keep for years. This site is a design review, not yet a shop. Our provisional format is a 280 × 280 mm square, matt casebound hardback with full-colour pages; final print specification and proof are still to be confirmed.</p>
-      <div class="progress-cards"><article><b id="native-count">12</b><span>spreads with high-resolution trim review artwork</span></article><article><b>15</b><span>individually painted explorer appearances per scene</span></article><article><b id="scene-count">12</b><span>spreads in this review (<strong id="variant-count">180</strong> appearance combinations)</span></article></div>
-      <details><summary>What still needs to happen before printing?</summary><ul><li>Review every scene, appearance and hidden challenge, especially newly added artwork.</li><li>Complete independent artwork review, particularly the newly refined R74 covers and R75 map, and the remaining print proof checks.</li><li>Verify printer dimensions, bleed, binding, colour and PDF templates; order and approve a physical proof.</li><li>Test final production rendering, approval locking, Shopify payment verification and print fulfilment in a safe test environment.</li></ul></details>
+      <div class="progress-cards"><article><b id="native-count">13</b><span>spreads with high-resolution trim review artwork</span></article><article><b>15</b><span>individually painted explorer appearances per completed scene</span></article><article><b id="scene-count">13</b><span>spreads in this review (<strong id="variant-count">195</strong> completed scene/appearance combinations)</span></article></div>
+      <details><summary>What still needs to happen before printing?</summary><ul><li>Review every scene, appearance and hidden challenge, especially newly added artwork.</li><li>Complete independent artwork review, particularly the newly refined R74 covers, R82 map and R81 Causeway, and the remaining print proof checks.</li><li>Verify printer dimensions, bleed, binding, colour and PDF templates; order and approve a physical proof.</li><li>Test final production rendering, approval locking, Shopify payment verification and print fulfilment in a safe test environment.</li></ul></details>
     </section>
   </main>
   <footer><span>© Dancing Robin Books</span><span>Artwork review only. No payment, checkout or print orders. Names and dedications remain in this browser session.</span></footer>
@@ -103,6 +103,6 @@
     <div id="large-scroll" class="large-scroll"><div id="large-stage" class="large-stage"></div></div>
     <p class="viewer-note">Zoom in, then drag to explore the illustration.</p>
   </dialog>
-  <script src="r75-map-data.js?v=11.3"></script><script src="r11-challenges.js?v=11.3"></script><script src="r112-scene-assets.js?v=11.3"></script><script src="r73-cover-data.js?v=11.3"></script><script src="app.js?v=11.3" defer></script>
+  <script src="r75-map-data.js?v=11.3"></script><script src="r11-challenges.js?v=11.3"></script><script src="r112-scene-assets.js?v=12.1"></script><script src="r73-cover-data.js?v=11.3"></script><script src="r12-config.js?v=12.1"></script><script src="app.js?v=12.1" defer></script>
 </body>
 </html>
