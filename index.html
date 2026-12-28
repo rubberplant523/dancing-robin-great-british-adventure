@@ -1,9 +1,108 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f0e1"><meta name="robots" content="noindex,nofollow"><title>Meet your explorer | The Great British Adventure</title><link rel="icon" href="dancing-robin-favicon.png"><link rel="stylesheet" href="style.css"></head><body>
-<header><a href="#" class="brand"><img src="dancing-robin-mark.webp" alt="">Dancing Robin Books</a><a href="#">Explore the book</a></header>
-<main><section class="headline"><p class="kicker">THE GREAT BRITISH ADVENTURE · ARTWORK REVIEW</p><h1>Adventure looks good on you.</h1><p>Choose your little explorer and find them on four brilliantly bonkers adventures across Britain.</p></section>
-<div class="layout"><section class="preview"><div class="tabs" role="group" aria-label="Choose scene"><button id="dover" aria-pressed="true">Dover</button><button id="stonehenge" aria-pressed="false">Stonehenge</button><button id="castle" aria-pressed="false">Conwy Castle</button><button id="highlands" aria-pressed="false">Highland Games</button></div><h2 id="scene-title">The Great Coastal Regatta</h2><p id="challenge">Can you find Maya? Look for a runaway cap.</p><div class="picture" id="picture"><img id="art" src="dover-v01.webp" alt="Search-and-find illustration of the White Cliffs of Dover" width="1500" height="750"></div><div class="controls"><button id="open" class="primary">Explore full picture ↗</button><button id="prev">Previous</button><button id="next">Next</button></div><p class="note">Four scene-specific illustrations for each of 15 appearances. These are artwork review editions, not final print files.</p></section>
-<section class="selector"><h2>Create your explorer</h2><label for="name">First name</label><input id="name" type="text" value="Maya" maxlength="30" autocomplete="off"><div class="selected"><img id="portrait" src="v01.webp" alt="Chestnut curls"><div><b id="chosen">Chestnut curls</b><p id="selected-name">Maya’s adventure</p></div></div><div id="groups"></div></section></div>
-<section class="pending geography" aria-labelledby="geography-title"><p class="kicker">A LITTLE EXPLORER'S GUIDE</p><h2 id="geography-title">Where are we going?</h2><p>Follow our journey around Britain. The adventures are make-believe, but the places and facts are real.</p><div class="geography-layout"><figure><a href="journey-map.webp" target="_blank" rel="noopener"><img src="journey-map.webp" alt="Map of Great Britain with four stops: Dover, Stonehenge, Conwy and the Scottish Highlands" loading="lazy"></a><figcaption>Tap the map to enlarge. The Highlands pin marks the region, not a particular race venue.</figcaption></figure><div class="facts"><article><img src="fact-dover.webp" alt="" loading="lazy"><div><h3>1 · White Cliffs of Dover</h3><p>These chalk cliffs formed on an ancient seabed.</p></div></article><article><img src="fact-stonehenge.webp" alt="" loading="lazy"><div><h3>2 · Stonehenge</h3><p>Some of the smaller stones travelled from Wales.</p></div></article><article><img src="fact-conwy.webp" alt="" loading="lazy"><div><h3>3 · Conwy Castle (Castell Conwy)</h3><p>The real castle is over 700 years old and has eight tall round towers.</p></div></article><article><img src="fact-highlands.webp" alt="" loading="lazy"><div><h3>4 · Scottish Highlands</h3><p>Caber tossers try to flip a long wooden pole end over end.</p></div></article></div></div><p class="note">Facts checked with Cadw, English Heritage, National Trust and VisitScotland. Map geometry: Natural Earth. Conwy illustration is an imaginative interpretation. More destinations and professional print refinement are in development.</p></section>
-</main><footer>Review only. No customer data is transmitted or stored. No checkout, payment or print order.</footer>
-<dialog id="viewer"><div class="toolbar"><button id="close" aria-label="Close full picture">✕ Close</button><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="4" step=".25" value="1"><button id="reset">Reset</button></div><div class="large"><img id="largeart" alt="Full spread"></div></dialog>
-<script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf2e3">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A private-by-design personalisation demo for The Great British Adventure, a beautifully illustrated search-and-find book.">
+  <title>Make your explorer | The Great British Adventure</title>
+  <link rel="icon" href="dancing-robin-favicon.png">
+  <link rel="stylesheet" href="style.css?v=11.3">
+</head>
+<body>
+  <a class="skip" href="#personalise">Skip to personalisation</a>
+  <header>
+    <a class="brand" href="#top"><img src="dancing-robin-mark.webp" alt="" width="44" height="44"><span>Dancing Robin Books</span></a>
+    <nav aria-label="Main navigation"><a href="#journey">Our journey</a><a href="#progress" class="review-link">Review edition</a></nav>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="hero-title">
+      <p class="kicker">A PERSONALISED SEARCH-AND-FIND ADVENTURE</p>
+      <h1 id="hero-title">The greatest adventure<br><em>is finding yourself.</em></h1>
+      <p>A brilliantly bonkers journey around Britain, starring your little explorer.</p>
+      <div class="feature-pills"><span>15 hand-illustrated appearances</span><span>Ages 4–9</span><span>Made for curious minds</span></div>
+    </section>
+    <div class="layout">
+      <section id="preview" class="panel preview" aria-label="Live book preview">
+        <div class="section-top"><p class="kicker">YOUR LIVE BOOK PREVIEW</p><span class="status-badge" id="page-status">Cover artwork review</span></div>
+        <div class="page-nav" aria-label="Book navigation">
+          <button id="prev" type="button" class="icon-btn" aria-label="Previous page">‹</button>
+          <div class="page-label" id="page-label" aria-live="polite"><b>Front cover</b><span>1 of 16</span></div>
+          <button id="next" type="button" class="icon-btn" aria-label="Next page">›</button>
+        </div>
+        <div id="book-picture" class="book-picture" aria-live="off" aria-busy="false">
+          <div id="preview-stage" class="preview-stage" role="img" aria-label="Personalised cover concept">
+            <div id="page-content" class="page-content"></div>
+          </div>
+          <div class="loading" id="loading" hidden><span></span>Loading artwork…</div>
+        </div>
+        <div class="scene-info">
+          <p id="challenge">Make it your own, then explore every page.</p>
+          <div class="picture-actions">
+            <button id="open" class="primary" type="button">Explore full size</button>
+            <button id="hint" class="secondary" type="button" hidden>Give me a clue</button>
+          </div>
+          <p id="hint-text" class="hint" hidden></p><details id="discover-more" class="discover-more" hidden><summary>Ten more things to find</summary><ol id="discover-list"></ol></details>
+        </div>
+        <div id="page-thumbs" class="thumbs" role="group" aria-label="Jump to a page"></div>
+        <p class="note preview-note">Artwork review only. This is not the final book, and none of the pages is print-approved.</p>
+      </section>
+      <section id="personalise" class="panel selector" aria-labelledby="create-title">
+        <p class="kicker">MAKE IT THEIR OWN</p>
+        <h2 id="create-title">1. Create your explorer</h2>
+        <label for="name">Child’s first name</label>
+        <input id="name" type="text" value="Maya" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="name-help" inputmode="text">
+        <p class="field-note" id="name-help">Accents, apostrophes and hyphens are welcome. No photos needed.</p>
+        <div class="selected">
+          <img id="portrait" src="v01.webp" alt="Chestnut curls" width="76" height="96">
+          <div><b id="chosen">Chestnut curls</b><p id="selected-name">Maya’s adventure</p></div>
+          <span aria-label="Selected appearance" class="checkmark">✓</span>
+        </div>
+        <div id="groups" aria-label="Choose your child's illustrated appearance"></div>
+        <div class="field-separator"></div>
+        <h2>2. Add a dedication <span class="small-badge">Optional</span></h2>
+        <label for="dedication">Your personal message</label>
+        <textarea id="dedication" maxlength="180" rows="3" aria-describedby="dedication-help dedication-count"></textarea>
+        <div class="field-row"><p class="field-note" id="dedication-help">Leave blank for no dedication.</p><span class="field-note" id="dedication-count">0/180</span></div>
+        <div class="buttons-inline"><button id="suggest" class="secondary" type="button">Use suggested dedication</button><button id="clear-dedication" class="text-button" type="button">Clear</button></div>
+        <div class="field-separator"></div>
+        <h2>3. Preview your adventure</h2>
+        <p class="field-note">Check both covers, dedication, map and all twelve illustrated scenes. You can zoom right into the details.</p>
+        <div class="progress-wrap"><progress id="review-progress" max="16" value="0"></progress><span id="progress-label">0 of 16 pages viewed</span></div>
+        <button id="start-review" type="button" class="primary wide">Review every page</button>
+        <div id="approval-panel" class="approval">
+          <label class="approval-check"><input id="approve-check" type="checkbox"><span>I’ve checked the spelling, appearance and reviewed every page.</span></label>
+          <button id="approve" class="primary wide" type="button" disabled>Approve review preview</button>
+          <p class="field-note">Demo only. No purchase, payment or printing.</p>
+          <p id="approval-message" class="approval-message" aria-live="polite" hidden></p>
+        </div>
+      </section>
+    </div>
+    <section id="journey" class="panel journey" aria-labelledby="journey-title">
+      <p class="kicker">A LITTLE EXPLORER’S GUIDE</p>
+      <h2 id="journey-title">Where are we going?</h2>
+      <p>Follow our journey around Britain. The adventures are make-believe, but many of the places are real.</p>
+      <div class="geography-layout">
+        <figure><button id="open-map" class="map-open" type="button" aria-label="Enlarge illustrated journey map"><img src="r75-journey-map.webp" alt="Illustrated map of Great Britain with twelve adventures, eleven geographic locations and one imagined village fête inset" loading="lazy"></button><figcaption id="map-caption">Tap the map to enlarge. Great Britain comprises England, Scotland and Wales; Ireland and Northern Ireland are shown for context. Highlands marks a region; York marks railway inspiration, not the exact scene venue. The village fête is fictional. All twelve stops and their illustrated scenes are in development review; the scene cards show the latest artwork status.</figcaption><div id="map-stops" class="map-stops" aria-label="Jump to an adventure from the map"></div></figure>
+        <div id="facts" class="facts" aria-label="Adventure destinations"></div>
+      </div>
+    </section>
+    <section id="progress" class="panel progress-panel">
+      <p class="kicker">A NOTE FOR OUR REVIEWERS</p>
+      <h2>From picture to printed book</h2>
+      <p>We’re building a beautiful, personal hardback that families can keep for years. This site is a design review, not yet a shop. Our provisional format is a 280 × 280 mm square, matt casebound hardback with full-colour pages; final print specification and proof are still to be confirmed.</p>
+      <div class="progress-cards"><article><b id="native-count">12</b><span>spreads with high-resolution trim review artwork</span></article><article><b>15</b><span>individually painted explorer appearances per scene</span></article><article><b id="scene-count">12</b><span>spreads in this review (<strong id="variant-count">180</strong> appearance combinations)</span></article></div>
+      <details><summary>What still needs to happen before printing?</summary><ul><li>Review every scene, appearance and hidden challenge, especially newly added artwork.</li><li>Complete independent artwork review, particularly the newly refined R74 covers and R75 map, and the remaining print proof checks.</li><li>Verify printer dimensions, bleed, binding, colour and PDF templates; order and approve a physical proof.</li><li>Test final production rendering, approval locking, Shopify payment verification and print fulfilment in a safe test environment.</li></ul></details>
+    </section>
+  </main>
+  <footer><span>© Dancing Robin Books</span><span>Artwork review only. No payment, checkout or print orders. Names and dedications remain in this browser session.</span></footer>
+  <div id="mobile-bar" class="mobile-bar"><img id="mobile-portrait" src="v01.webp" alt="" width="36" height="48"><div><b id="mobile-name">Maya’s adventure</b><span id="mobile-page">Front cover</span></div><button id="mobile-show" class="primary" type="button">Preview ↑</button></div>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="toolbar"><button id="close" type="button" class="light">✕ Close</button><h2 id="viewer-title">Full picture</h2><div class="zoom-tools"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><label class="sr-only" for="zoom">Zoom</label><input id="zoom" aria-label="Zoom level" type="range" min="1" max="4" step=".25" value="1"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="reset" type="button">Reset</button></div></div>
+    <div id="large-scroll" class="large-scroll"><div id="large-stage" class="large-stage"></div></div>
+    <p class="viewer-note">Zoom in, then drag to explore the illustration.</p>
+  </dialog>
+  <script src="r75-map-data.js?v=11.3"></script><script src="r11-challenges.js?v=11.3"></script><script src="r112-scene-assets.js?v=11.3"></script><script src="r73-cover-data.js?v=11.3"></script><script src="app.js?v=11.3" defer></script>
+</body>
+</html>
